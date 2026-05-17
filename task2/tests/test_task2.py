@@ -11,7 +11,6 @@ def script_path():
 
 
 def run_command_with_robust_encoding(command_args: list[str]) -> tuple[int, str, str]:
-    """Запускает команду и декодирует вывод, поддерживая UTF-8, CP1251 и CP866."""
     result = subprocess.run(command_args, capture_output=True)
 
     stdout_str = ""
@@ -104,9 +103,7 @@ def test__missing_arguments__executing_script__fails_with_value_error(
     arguments = ["some_file.txt"]
 
     # Act
-    returncode, stdout, stderr = run_command_with_robust_encoding(
-        [sys.executable, script_path] + arguments
-    )
+    returncode, stdout, stderr = run_command_with_robust_encoding([sys.executable, script_path] + arguments)
 
     # Assert
     assert returncode != 0

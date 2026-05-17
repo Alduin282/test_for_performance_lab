@@ -1,2 +1,2 @@
-Anton Varentsov
+Anton Varencov
 Python
